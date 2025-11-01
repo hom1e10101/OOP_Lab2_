@@ -1,5 +1,6 @@
-#include "MyVector.h"
 #include <new>
+
+#include "MyVector.h"
 
 void MyVector::pop()
 {
@@ -48,8 +49,8 @@ MyVector::MyVector(const MyVector& other)
 MyVector::MyVector(MyVector&& other) noexcept
     : size(other.size), capacity(other.capacity), data(new unsigned char[other.capacity])
 {
-    std::copy(other.data, other.data + other.size, data);
-    other.~MyVector();
+    data = other.data;
+    other.data = nullptr;
 }
 
 MyVector::~MyVector() noexcept
